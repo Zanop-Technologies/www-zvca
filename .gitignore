@@ -1,0 +1,11 @@
+# IDE Files & Agent files
+.vscode/
+.idea/
+*.swp
+.codegpt-game.json
+
+# node_modules
+node_modules/
+
+# package_lock
+package_lock.json

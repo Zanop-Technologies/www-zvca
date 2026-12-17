@@ -1,0 +1,32 @@
+# Generation for the sitemap
+name: Generating the Sitemap for Cloudflare Pages
+
+on:
+  push:
+    branches:
+      - web
+    paths-ignore:
+      - "sitemap.xml"
+
+permissions:
+  contents: write
+
+jobs:
+  sitemap:
+    runs-on: ubuntu-latest
+  steps:
+    - name: Checkout repository
+      uses: cicirello/generate-sitemap@v1
+      with:
+        base-url-path: https://zcva.zanop-technologies.cc.cd
+        path-to-root: .
+        sitemap-format: xml
+    
+    # github actions
+    - name: Commit and push sitemap
+      run: |
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@github.com"
+        git add sitemap.xml
+        git diff --staged --quiet || git commit -m "upd: sitemap.xml refreshed to latest site content"
+        git push
